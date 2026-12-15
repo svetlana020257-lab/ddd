@@ -2,7 +2,7 @@
 const AM = (() => {
   const W = 2481, H = 1419, S = W / 794;
   const FONTS = [['caveat', 'Caveat', '700', 1.55], ['marck', 'Marck Script', '400', 1.35], ['bad', 'Bad Script', '400', 1.1], ['comfortaa', 'Comfortaa', '700', 1.0]];
-  const DESIGNS = [['phrase', 'Всё сложится'], ['phrase_cap', 'Всё сложится + подпись'], ['logo', 'Логотип'], ['logo_cap', 'Логотип + подпись'], ['cake', 'С днём рождения'], ['phoenix', 'Феникс'], ['phoenix_phrase', 'Феникс + «Всё сложится»']];
+  const DESIGNS = [['phrase', 'Всё сложится'], ['phrase_cap', 'Всё сложится + подпись'], ['logo', 'Логотип'], ['logo_cap', 'Логотип + подпись'], ['cake', 'С днём рождения'], ['phoenix', 'Феникс'], ['phoenix_phrase', 'Феникс + «Всё сложится»'], ['tree', 'Ёлка — С Новым годом']];
   const img = k => 'img/' + k + '.jpg';
   const thumb = k => 'img/t_' + k + '.jpg';
   const load = src => new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = src; });
@@ -257,7 +257,7 @@ const AM = (() => {
       branch(c, 802, -6, Math.PI - .42, 150, r); branch(c, 804, 10, Math.PI - 1.05, 95, r, 15);
       ball(c, 92, 66, 12, '#E23C80', r, 16); ball(c, 42, 98, 9, '#FFC928', r, 12);
       ball(c, 702, 66, 12, '#7C7CFF', r, 16); ball(c, 752, 98, 9, '#F7841E', r, 12);
-      [[60, 380, 15, .2], [26, 300, 9, .6], [118, 430, 8, .1], [740, 372, 16, .4], [700, 432, 9, .9], [772, 290, 10, .3], [396, 440, 7, .5]].forEach(([x, y, z, a]) => flake(c, x, y, z, a));
+      [[24, 345, 13, .2], [26, 270, 9, .6], [118, 430, 8, .1], [740, 372, 16, .4], [700, 432, 9, .9], [772, 290, 10, .3], [396, 440, 7, .5]].forEach(([x, y, z, a]) => flake(c, x, y, z, a));
       garland(c, 132, 662, 6, 18, 4, r);
     } else if (mode === 'back') {
       snowDots(c, r, 26, [0, 0, 110, 454]);
@@ -268,7 +268,7 @@ const AM = (() => {
       snowDots(c, r, 40, [0, 0, 362, 454]);
       branch(c, -8, -6, .5, 140, r); branch(c, -10, 12, 1.1, 85, r, 14);
       ball(c, 88, 70, 12, '#7C7CFF', r, 14); ball(c, 38, 100, 8.5, '#FFC928', r, 12);
-      [[46, 388, 14, .2], [318, 420, 10, .7], [328, 40, 11, .4], [20, 280, 8, .9]].forEach(([x, y, z, a]) => flake(c, x, y, z, a));
+      [[22, 340, 12, .2], [318, 420, 10, .7], [328, 40, 11, .4], [20, 280, 8, .9]].forEach(([x, y, z, a]) => flake(c, x, y, z, a));
       garland(c, 372, 794, -3, 12, 3, r);
     }
     c.restore();
