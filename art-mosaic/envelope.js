@@ -17,11 +17,12 @@ async function start(){
     CFG.drawSingle($('ci'),fr,D);document.fonts.ready.then(()=>CFG.drawSingle($('ci'),fr,D));
   }else{
     const [fr,bk]=await Promise.all([AM.load(AM.img(key)),AM.load(AM.img(CFG.backImg)),CFG.fonts()]);
-    AM.drawFront($('cf'),fr);CFG.drawBack($('cb'),bk,D);
+    AM.drawFront($('cf'),fr,D);CFG.drawBack($('cb'),bk,D);
     document.fonts.ready.then(()=>CFG.drawBack($('cb'),bk,D));
     $('flip').addEventListener('click',()=>$('flip').classList.toggle('turned'));
     $('turn').addEventListener('click',()=>$('flip').classList.toggle('turned'));
   }
+  if(D.ny)snow();
   if(CFG.after)CFG.after(D);
   let opened=false;
   $('env').addEventListener('click',()=>{if(opened)return;opened=true;openEnv();});
@@ -73,4 +74,14 @@ function tick(){
     else cx.arc(0,0,p.s*.35,0,Math.PI*2);
     cx.fill();if(p.c==='#FFFFFF')cx.stroke();cx.restore();}
   raf=parts.length?requestAnimationFrame(tick):0;
+}
+
+// лёгкий снегопад на открытке с новогодним сертификатом
+function snow(){
+  if(reduce)return;const st=document.createElement('style');
+  st.textContent='.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.snow i{position:absolute;top:-12px;border-radius:2px;background:#fff;box-shadow:0 0 0 1px rgba(124,124,255,.35);animation:sf linear infinite}@keyframes sf{to{transform:translate(var(--dx),105vh) rotate(200deg)}}';
+  document.head.appendChild(st);const w=document.createElement('div');w.className='snow';w.setAttribute('aria-hidden','true');
+  for(let i=0;i<36;i++){const e=document.createElement('i'),z=3+Math.random()*5;
+    e.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${.55+Math.random()*.4};--dx:${(Math.random()-.5)*80}px;animation-duration:${7+Math.random()*8}s;animation-delay:${-Math.random()*14}s`;w.appendChild(e);}
+  const bg=document.querySelector('.bgtiles');bg?bg.after(w):document.body.prepend(w);
 }

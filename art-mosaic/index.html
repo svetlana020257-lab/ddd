@@ -67,6 +67,11 @@ input:focus-visible,button:focus-visible,.design input:focus-visible+span{outlin
 .tabs a:hover{color:var(--pink)}
 .tabs a[aria-current]{color:var(--pink);border-color:var(--pink)}
 @media (max-width:600px){.tabs{margin-left:0;order:3}}
+.ny{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;font-size:14px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+.ny input{appearance:none;-webkit-appearance:none;width:38px;height:22px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .15s}
+.ny input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s}
+.ny input:checked{background:#2D9B70}.ny input:checked::after{left:19px}
+.ny small{display:block;font-weight:600;font-size:12px;color:var(--muted)}
 </style></head><body>
 <div class="wrap">
 <header>
@@ -78,6 +83,7 @@ input:focus-visible,button:focus-visible,.design input:focus-visible+span{outlin
 <div class="grid">
 <form class="panel" id="form" autocomplete="off">
   <div class="f"><span class="lab">Лицевая сторона</span><div class="design" id="design"></div></div>
+  <label class="ny"><input type="checkbox" id="ny"><span>Новогоднее оформление<small>ель, шары, гирлянда и снежинки из плитки</small></span></label>
   <label class="f"><span class="lab">Для кого</span><input type="text" id="who" value="Дарье" maxlength="60"></label>
   <label class="f"><span class="lab">На что</span><input type="text" id="what" value="мозаичный мастер-класс" maxlength="70">
     <span class="chips" id="presets"></span></label>
@@ -130,11 +136,13 @@ const sd=store.get('am_cert_design');if(sd&&$('d_'+sd))$('d_'+sd).checked=true;
 let FONT=store.get('am_cert_font')||'caveat';if(!AM.FONTS.find(f=>f[0]===FONT))FONT='caveat';
 $('fonts').innerHTML=AM.FONTS.map(([k,fam,w])=>`<button type="button" data-k="${k}" aria-pressed="${k===FONT}" style="font-family:'${fam}',cursive;font-weight:${w}">Дарье 2 500</button>`).join('');
 $('fonts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;FONT=b.dataset.k;store.set('am_cert_font',FONT);[...$('fonts').children].forEach(x=>x.setAttribute('aria-pressed',x===b));changed();});
+const sny=store.get('am_cert_ny');$('ny').checked=sny===null?true:sny==='1';
+$('ny').addEventListener('change',()=>{store.set('am_cert_ny',$('ny').checked?'1':'0');changed();});
 const design=()=>document.querySelector('input[name=design]:checked').value;
-const data=()=>({design:design(),who:$('who').value.trim(),what:$('what').value.trim(),sum:$('sum').value,till:$('till').value,num:$('num').value.trim(),font:FONT});
+const data=()=>({design:design(),who:$('who').value.trim(),what:$('what').value.trim(),sum:$('sum').value,till:$('till').value,num:$('num').value.trim(),font:FONT,ny:$('ny').checked});
 const images={};
 async function front(){const k='f_'+design();if(!images[k])images[k]=await AM.load(AM.img(k));return images[k]}
-async function draw(){if(!images.back)return;AM.drawFront($('cf'),await front());AM.drawBack($('cb'),images.back,data());}
+async function draw(){if(!images.back)return;AM.drawFront($('cf'),await front(),data());AM.drawBack($('cb'),images.back,data());}
 function changed(){$('linkbox').hidden=true;draw();}
 ['who','what','sum','till','num'].forEach(id=>$(id).addEventListener('input',changed));
 $('design').addEventListener('change',()=>{store.set('am_cert_design',design());changed();});
