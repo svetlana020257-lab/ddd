@@ -217,7 +217,7 @@ footer img{height:30px;width:auto}
 </div></section>
 
 <div class="facts"><div class="wrap">
-  <div><b>от 2 000 ₽</b><span>мастер-класс, материалы включены</span></div>
+  <div><b>от 2 500 ₽</b><span>мастер-класс, материалы включены</span></div>
   <div><b>6+</b><span>лет — детские мастер-классы</span></div>
   <div><b>~30</b><span>работ на выбор</span></div>
   <div><b>Центр</b><span>Комсомольский пр-т, 24</span></div>
@@ -241,18 +241,18 @@ footer img{height:30px;width:auto}
   <div class="head reveal"><h2>Мастер-классы <em>и&nbsp;цены</em></h2><p>Всё, что нужно для работы, уже в стоимости. Выберите, что хочется собрать, — запишем на удобный день.</p></div>
   <div class="menu-tabs" id="tabs" role="group" aria-label="Категории"></div>
   <div class="menu" id="menu"></div>
-  <p class="menu-note">«от» — цена зависит от размера. Точную стоимость подскажем при записи.</p>
+  <p class="menu-note">«от» — цена зависит от размера или количества. Точную стоимость подскажем при записи.</p>
 </div></section>
 
 <section class="s" id="occasions"><div class="wrap">
-  <div class="head reveal"><h2>Праздник <em>в&nbsp;мастерской</em></h2><p>Каждый гость собирает свою мозаику и уносит её домой. Материалы и мастер-класс — на нас.</p></div>
+  <div class="head reveal"><h2>Праздник <em>в&nbsp;мастерской</em></h2><p>Каждый гость собирает свою мозаику и уносит её домой. Материалы и мастер-класс — на нас. 3 часа, до 6 человек, каждый следующий гость +2 000 ₽.</p></div>
   <div class="occ reveal">
     <div class="oc"><div class="photo-slot" data-photo="party-kids"><span class="cap">Фото: детский праздник</span></div>
-      <div class="row"><h3>Детский день рождения</h3><b>12 000 ₽</b></div><p>Яркий и спокойный праздник: дети творят, родители отдыхают.</p><a href="#request" data-pick="Детский день рождения">Забронировать дату →</a></div>
+      <div class="row"><h3>День рождения</h3><b>15 000 ₽</b></div><p>Яркий и спокойный праздник: дети творят, родители отдыхают.</p><a href="#request" data-pick="День рождения">Забронировать дату →</a></div>
     <div class="oc"><div class="photo-slot" data-photo="party-adult"><span class="cap">Фото: взрослая компания</span></div>
-      <div class="row"><h3>Девичник или юбилей</h3><b>14 000 ₽</b></div><p>Вечер с подругами, стеклом и разговорами — вместо очередного ресторана.</p><a href="#request" data-pick="Взрослый праздник (девичник, юбилей)">Забронировать дату →</a></div>
+      <div class="row"><h3>Девичник или корпоратив</h3><b>15 000 ₽</b></div><p>Вечер с подругами, стеклом и разговорами — вместо очередного ресторана.</p><a href="#request" data-pick="Девичник или корпоратив">Забронировать дату →</a></div>
     <div class="oc"><div class="photo-slot" data-photo="school"><span class="cap">Фото: мастер-класс в классе</span></div>
-      <div class="row"><h3>Выезд в школу</h3><b>700 ₽<small style="font-size:15px"> / чел.</small></b></div><p>Приедем с материалами и проведём мастер-класс для класса или группы.</p><a href="#request" data-pick="Выездной МК в школу">Оставить заявку →</a></div>
+      <div class="row"><h3>Выезд в школу и сад</h3><b>1 000 ₽<small style="font-size:15px"> / чел.</small></b></div><p>Приедем с материалами и проведём мастер-класс для класса или группы от 15 человек.</p><a href="#request" data-pick="Выездной мастер-класс">Оставить заявку →</a></div>
   </div>
 </div></section>
 
@@ -261,7 +261,7 @@ footer img{height:30px;width:auto}
     <div>
       <p class="eyebrow" style="color:#C9AFC3">Подарок</p>
       <h2>Подарочный <em>сертификат</em></h2>
-      <p class="lead">На любую сумму от 2 000 ₽ — на мастер-класс, праздник или абонемент.</p>
+      <p class="lead">На любую сумму — на мастер-класс, праздник или абонемент.</p>
       <ol class="steps">
         <li>Напишите или позвоните — подскажем с выбором</li>
         <li>Получите электронную открытку с конвертом или печатный сертификат</li>
@@ -374,15 +374,15 @@ if(PHOTOS.hero){const a=document.querySelector('.arch');a.innerHTML=`<img class=
 
 /* ---------- каталог-меню ---------- */
 const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/\s/g,' ');
-const CATS=(window.CATS||[]).filter(c=>c.t!=='Праздники');
+const CATS=(window.CATS||[]).map(c=>({...c,t:c.st||c.t,items:c.items.filter(i=>!i.ev)})).filter(c=>c.items.length);
 $('tabs').innerHTML=CATS.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${c.t}</button>`).join('');
-$('menu').innerHTML=CATS.map((cat,ci)=>cat.items.map(it=>`<div class="item" data-c="${ci}"><h4>${it.n}</h4><span class="pr">${it.h?fmt(it.h)+' ₽/ч':(it.from?'от ':'')+fmt(it.p)+' ₽'}</span><p>${it.d||''}</p><button type="button" data-pick="${it.n}">Записаться →</button></div>`).join('')).join('');
+$('menu').innerHTML=CATS.map((cat,ci)=>cat.items.map(it=>`<div class="item" data-c="${ci}"><h4>${it.n}</h4><span class="pr">${it.h?fmt(it.h)+' ₽/ч':(it.from?'от ':'')+fmt(it.p)+' ₽'+(it.u?'/чел.':'')}</span><p>${it.d||''}</p><button type="button" data-pick="${it.n}">Записаться →</button></div>`).join('')).join('');
 const filt=i=>document.querySelectorAll('#menu .item').forEach(el=>el.hidden=el.dataset.c!==String(i));filt(0);
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('tabs').children].forEach(x=>x.setAttribute('aria-pressed',x===b));filt(b.dataset.i)});
 
 /* ---------- заявка → WhatsApp ---------- */
 const all=(window.CATS||[]).flatMap(c=>c.items.map(i=>i.n));
-const opts=['Подскажите, что выбрать','Детский день рождения','Взрослый праздник (девичник, юбилей)','Выездной МК в школу','Подарочный сертификат',...all];
+const opts=['Подскажите, что выбрать','День рождения','Девичник или корпоратив','Выездной мастер-класс','Подарочный сертификат',...all];
 $('fwhat').innerHTML=[...new Set(opts)].map(o=>`<option>${o}</option>`).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;
   const v=b.dataset.pick;if(![...$('fwhat').options].some(o=>o.value===v))$('fwhat').insertAdjacentHTML('beforeend',`<option>${v}</option>`);$('fwhat').value=v;
