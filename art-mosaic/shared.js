@@ -22,15 +22,22 @@ const AM = (() => {
     const F = FONTS.find(f => f[0] === d.font) || FONTS[0], fam = `'${F[1]}', cursive`, w = F[2], k = F[3], col = '#7A2E92';
     fitText(c, (d.who || '').trim(), 150, 178, 600, 20 * k, w, fam, col);
     fitText(c, (d.what || '').trim(), 150, 241, 600, 20 * k, w, fam, col);
-    fitText(c, fmtSum(d.sum), 150, 304, 286, 20 * k, w, fam, '#2B0F3D');
-    fitText(c, fmtDate(d.till), 464, 304, 286, 20 * k, w, fam, col);
+    if (d.hide) { // номинал скрыт: убираем поле «Номинал», «Действует до» переносим на его место
+      c.fillStyle = '#FFFBFC'; c.fillRect(146 * S, 254 * S, 620 * S, 62 * S);
+      const sx = (backImg.naturalWidth || backImg.width) / 794; c.drawImage(backImg, 462 * sx, 256 * sx, 300 * sx, 58 * sx, 148 * S, 256 * S, 300 * S, 58 * S);
+      c.fillStyle = '#E3D2DA'; c.fillRect(436 * S, 309.9 * S, 314 * S, 1.1 * S);
+      fitText(c, fmtDate(d.till), 150, 304, 450, 20 * k, w, fam, col);
+    } else {
+      fitText(c, fmtSum(d.sum), 150, 304, 286, 20 * k, w, fam, '#2B0F3D');
+      fitText(c, fmtDate(d.till), 464, 304, 286, 20 * k, w, fam, col);
+    }
     fitText(c, (d.num || '').trim(), 672, 51, 80, 12, 700, fam, col);
     if (d.ny) drawNY(canvas, 'back');
   }
   function drawFront(canvas, frontImg, d) { canvas.getContext('2d').drawImage(frontImg, 0, 0, W, H); if (d && d.ny) drawNY(canvas, 'front'); }
   // компактная ссылка: JSON -> UTF-8 -> base64url
   function encode(d) {
-    const o = { d: d.design, w: d.who, o: d.what, s: d.sum, t: d.till, n: d.num, f: d.font }; if (d.one) o.x = 1; if (d.ny) o.y = 1;
+    const o = { d: d.design, w: d.who, o: d.what, s: d.sum, t: d.till, n: d.num, f: d.font }; if (d.one) o.x = 1; if (d.ny) o.y = 1; if (d.hide) { delete o.s; o.h = 1; }
     const b = new TextEncoder().encode(JSON.stringify(o)); let bin = ''; b.forEach(x => bin += String.fromCharCode(x));
     return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
@@ -39,7 +46,7 @@ const AM = (() => {
       s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
       const bin = atob(s), b = Uint8Array.from(bin, ch => ch.charCodeAt(0));
       const o = JSON.parse(new TextDecoder().decode(b));
-      return { design: o.d, who: o.w, what: o.o, sum: o.s, till: o.t, num: o.n, font: o.f, one: !!o.x, ny: !!o.y };
+      return { design: o.d, who: o.w, what: o.o, sum: o.s, till: o.t, num: o.n, font: o.f, one: !!o.x, ny: !!o.y, hide: !!o.h };
     } catch (e) { return null; }
   }
   function pdf(frontCanvas, backCanvas) {
@@ -157,8 +164,11 @@ const AM = (() => {
     if (num) { font(500, 8, UNB); c.fillStyle = MUTED; c.textAlign = 'right'; c.fillText('№', (R - 54) * s, 52 * s); c.textAlign = 'left'; line(R - 50, R, 56); val(num, R - 48, 52, 48, VIO); }
     label('ДЛЯ КОГО', X, 136); line(X, R, 172); val((d.who || '').trim(), X, 166, R - X, VIO);
     label('НА ЧТО', X, 190); line(X, R, 226); val((d.what || '').trim(), X, 220, R - X, VIO);
-    label('НОМИНАЛ', X, 244); line(X, MID - 14, 280); val(fmtSum(d.sum), X, 274, MID - 14 - X, INK);
-    label('ДЕЙСТВУЕТ ДО', MID, 244); line(MID, R, 280); val(fmtDate(d.till), MID, 274, R - MID, VIO);
+    if (d.hide) { label('ДЕЙСТВУЕТ ДО', X, 244); line(X, R, 280); val(fmtDate(d.till), X, 274, R - X, VIO); }
+    else {
+      label('НОМИНАЛ', X, 244); line(X, MID - 14, 280); val(fmtSum(d.sum), X, 274, MID - 14 - X, INK);
+      label('ДЕЙСТВУЕТ ДО', MID, 244); line(MID, R, 280); val(fmtDate(d.till), MID, 274, R - MID, VIO);
+    }
     font(700, 11.5, MAN); c.fillStyle = INK; c.fillText('Запишитесь заранее', X * s, 322 * s);
     const w1 = c.measureText('Запишитесь заранее ').width;
     font(600, 11.5, MAN); c.fillStyle = MUTED; c.fillText('по телефону +7 913 002-95-52', X * s + w1, 322 * s);

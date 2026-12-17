@@ -91,6 +91,7 @@ input:focus-visible,button:focus-visible,.design input:focus-visible+span{outlin
     <label class="f"><span class="lab">Номинал, ₽</span><input type="number" id="sum" value="2500" min="0" step="100" inputmode="numeric"></label>
     <label class="f"><span class="lab">Действует до</span><input type="date" id="till"></label>
   </div>
+  <label class="ny"><input type="checkbox" id="hidesum"><span>Не показывать номинал получателю<small>сумма не попадёт ни в сертификат, ни в ссылку — останется только у вас</small></span></label>
   <div class="f"><span class="lab">Шрифт подписи</span><div class="fonts" id="fonts"></div></div>
   <label class="f"><span class="lab">Номер сертификата</span><input type="text" id="num" maxlength="12"></label>
   <div class="actions">
@@ -137,9 +138,10 @@ let FONT=store.get('am_cert_font')||'caveat';if(!AM.FONTS.find(f=>f[0]===FONT))F
 $('fonts').innerHTML=AM.FONTS.map(([k,fam,w])=>`<button type="button" data-k="${k}" aria-pressed="${k===FONT}" style="font-family:'${fam}',cursive;font-weight:${w}">Дарье 2 500</button>`).join('');
 $('fonts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;FONT=b.dataset.k;store.set('am_cert_font',FONT);[...$('fonts').children].forEach(x=>x.setAttribute('aria-pressed',x===b));changed();});
 const sny=store.get('am_cert_ny');$('ny').checked=sny===null?true:sny==='1';
+$('hidesum').addEventListener('change',changed);
 $('ny').addEventListener('change',()=>{store.set('am_cert_ny',$('ny').checked?'1':'0');changed();});
 const design=()=>document.querySelector('input[name=design]:checked').value;
-const data=()=>({design:design(),who:$('who').value.trim(),what:$('what').value.trim(),sum:$('sum').value,till:$('till').value,num:$('num').value.trim(),font:FONT,ny:$('ny').checked});
+const data=()=>({design:design(),who:$('who').value.trim(),what:$('what').value.trim(),sum:$('sum').value,till:$('till').value,num:$('num').value.trim(),font:FONT,ny:$('ny').checked,hide:$('hidesum').checked});
 const images={};
 async function front(){const k='f_'+design();if(!images[k])images[k]=await AM.load(AM.img(k));return images[k]}
 async function draw(){if(!images.back)return;AM.drawFront($('cf'),await front(),data());AM.drawBack($('cb'),images.back,data());}
