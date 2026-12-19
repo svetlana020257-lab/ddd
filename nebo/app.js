@@ -61,16 +61,24 @@ function draw(now){raf=0;if(t0<0)t0=now;const e=calm?1e9:now-t0;let go=e<1800;c.
   if(go)raf=requestAnimationFrame(draw)}
 const wake=()=>{raf||(raf=requestAnimationFrame(draw))};new ResizeObserver(build).observe(H);
 if(!calm){H.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=H.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;wake()});H.addEventListener('pointerleave',()=>{mx=my=-1e4;wake()});
-  jet.animate([{transform:'translate(-75vw,38vh) rotate(7deg) scale(.55)'},{transform:'none'}],{duration:1700,easing:'cubic-bezier(.16,.75,.25,1)'});
-  jet.firstChild.animate([{transform:'translateY(0) rotate(0)'},{transform:'translateY(-9px) rotate(-.8deg)'}],{duration:3600,direction:'alternate',iterations:Infinity,easing:'ease-in-out'});
-  let q=0;addEventListener('scroll',()=>{q||(q=requestAnimationFrame(()=>{q=0;const s=scrollY;if(s<h){jet.style.translate=`${s*.16}px ${-s*.1}px`;H.querySelectorAll('.cl').forEach((e,i)=>e.style.translate=`0 ${s*(i?-.06:.14)}px`)}}))},{passive:true})}}
-/* путь ласточки: идёт по полям и пересекает страницу только между разделами */
-const main=$('main'),wp=$('wp'),fly=$('fly');let L=0,fh=0;
-function way(){const W=main.clientWidth,g=Math.max(12,Math.min(W*.025,(W-1240)/4>0?(W-1240)/4:W*.025)),S=[...main.querySelectorAll('section')],pad=parseFloat(getComputedStyle(S[0]).paddingTop);let right=true,d=`M${W*.5} 0`,x=W*.5,y=0;
-  S.forEach((s,i)=>{const t=s.offsetTop+pad*.5,nx=right?W-g:g,end=i<S.length-1?S[i+1].offsetTop+pad*.18:s.offsetTop+s.offsetHeight-60;d+=` C${x} ${y+pad*.45} ${nx} ${t-pad*.25} ${nx} ${t+pad*.5} L${nx} ${end}`;x=nx;y=end;right=!right});wp.setAttribute('d',d);L=wp.getTotalLength();fh=main.offsetHeight;soar()}
-let tick=0;function soar(){tick=0;if(!L)return;const r=main.getBoundingClientRect(),y=Math.max(0,Math.min(fh,innerHeight*.5-r.top));let a=0,b=L;for(let i=0;i<16;i++){const m=(a+b)/2;wp.getPointAtLength(m).y<y?a=m:b=m}const p=wp.getPointAtLength(a),q=wp.getPointAtLength(Math.min(L,a+12)),w=fly.offsetWidth,dx=q.x-p.x,left=dx<-1||(Math.abs(dx)<=1&&p.x>main.clientWidth/2);fly.style.opacity=a<4?0:1;fly.style.transform=`translate(${p.x-w/2}px,${p.y-w*.36}px) scaleX(${left?-1:1}) rotate(${Math.abs(dx)>1?12:32}deg)`}
-if(calm)fly.style.display='none';else addEventListener('scroll',()=>{tick||(tick=requestAnimationFrame(soar))},{passive:true});
-const wayObs=new ResizeObserver(way);wayObs.observe(main);
+  jet.firstChild.animate([{transform:'translate(-75vw,38vh) rotate(7deg) scale(.55)'},{transform:'none'}],{duration:1700,easing:'cubic-bezier(.16,.75,.25,1)'});
+  jet.querySelector('img').animate([{transform:'translateY(0) rotate(0)'},{transform:'translateY(-9px) rotate(-.8deg)'}],{duration:3600,direction:'alternate',iterations:Infinity,easing:'ease-in-out'});
+  let q=0;addEventListener('scroll',()=>{q||(q=requestAnimationFrame(()=>{q=0;const s=scrollY;if(s<h){H.querySelectorAll('.cl').forEach((e,i)=>e.style.translate=`0 ${s*(i?-.06:.14)}px`)}}))},{passive:true})}}
+/* полёт: самолёт уходит с первого экрана и идёт по пунктиру, по полям вниз, между разделами поперёк */
+{const main=$('main'),wp=$('wp'),hd=$('top'),jet=$('jet'),PI=Math.PI,REST=-8*PI/180;let L=0,L1=1,ox=0,oy=0,A=0,ang=REST,roll=1,size=1,dir=1,last=0,raf=0,tp=0;
+function way(){const W=main.clientWidth,m=W*.025,g=Math.max(12,W>1300?Math.max(m,(W-1240)/4):m),S=[...main.querySelectorAll('section')],pad=parseFloat(getComputedStyle(S[0]).paddingTop);ox=jet.offsetLeft+jet.offsetWidth/2;oy=jet.offsetTop+jet.offsetHeight/2-hd.offsetHeight;let right=true,x=ox,y=oy,d=`M${x} ${y}`;
+  S.forEach((s,i)=>{const t=s.offsetTop+pad*.5,nx=right?W-g:g,end=i<S.length-1?S[i+1].offsetTop+pad*.18:s.offsetTop+s.offsetHeight-60;d+=i?` C${x} ${y+pad*.45} ${nx} ${t-pad*.25} ${nx} ${t+pad*.5}`:` C${x+(nx-x)*.95} ${y+10} ${nx} ${y+(t-y)*.3} ${nx} ${t+pad*.5}`;if(!i){wp.setAttribute('d',d);L1=wp.getTotalLength()}d+=` L${nx} ${end}`;x=nx;y=end;right=!right});wp.setAttribute('d',d);L=wp.getTotalLength();wake()}
+function aim(){const s=Math.max(0,scrollY),h=hd.offsetHeight,y0=oy+h,Y=s+y0+(innerHeight*.5-y0)*Math.min(1,s/h)-h;if(s<2)return 0;const r=(innerHeight*.5-y0)/h,s1=(wp.getPointAtLength(L1).y+h-y0)/(1+r);if(s1<h&&s<s1)return L1*s/s1;let a=0,b=L;for(let i=0;i<18;i++){const m=(a+b)/2;wp.getPointAtLength(m).y<Y?a=m:b=m}return a}
+function step(now){raf=0;const k=1-Math.exp(-Math.min(60,now-tp||16)/120);tp=now;const ta=aim();A+=(ta-A)*k;if(Math.abs(ta-A)<.4)A=ta;
+  const rest=A<3&&ta===0,p=wp.getPointAtLength(A),q0=wp.getPointAtLength(Math.max(0,A-3)),q=wp.getPointAtLength(Math.min(L,A+3)),W=main.clientWidth;let th=REST,tr=1;const path=Math.atan2(q.y-q0.y,q.x-q0.x);
+  if(!rest){th=path+(dir<0?PI:0);const c=Math.cos(th);tr=c>.15?1:c<-.15?-1:roll<0?-1:1}
+  let df=(th-ang)%(2*PI);if(df>PI)df-=2*PI;if(df<-PI)df+=2*PI;ang+=df*k;roll+=(tr-roll)*k;
+  const small=W<700?36:Math.min(92,W*.066),big=W<700?84:140,w=small+(big-small)*Math.abs(Math.cos(path)),u=Math.min(1,A/(L1*.75)),e=u*u*(3-2*u),ts=1+(w/jet.offsetWidth-1)*e;size+=(ts-size)*(A>L1?k:Math.min(1,k*2.5));
+  jet.style.transform=`translate(${p.x-ox}px,${p.y-oy}px) rotate(${ang}rad) scale(${size},${size*roll}) rotate(${-REST}rad)`;
+  if(ta!==A||Math.abs(df)>.004||Math.abs(tr-roll)>.004||Math.abs(ts-size)>.001)wake();else tp=0}
+function wake(){if(!raf&&!calm)raf=requestAnimationFrame(step)}
+addEventListener('scroll',()=>{const s=scrollY;if(Math.abs(s-last)>1){dir=s>last?1:-1;last=s}wake()},{passive:true});
+const wayObs=new ResizeObserver(way);wayObs.observe(main);wayObs.observe(hd)}
 /* заявка */
 const T={me:'Здравствуйте! Хочу участвовать в проекте «Мозаичное небо Толмачёво». Подскажите, пожалуйста, ближайшие даты мастер-классов.',gift:'Здравствуйте! Хочу подарить участие в проекте «Мозаичное небо Толмачёво». Расскажите, пожалуйста, про сертификат.'};
 for(const i in T)$(i).addEventListener('click',async()=>{try{await navigator.clipboard.writeText(T[i]);$('msg').textContent='Сообщение скопировано. Отправьте его на номер +7 913 002-95-52.'}catch(e){$('msg').textContent=T[i]}});

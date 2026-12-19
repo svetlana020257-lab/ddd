@@ -23,11 +23,11 @@ button:disabled{opacity:.5}:focus-visible{outline:2px solid var(--blue);outline-
 </head>
 <body>
 <style>
-header{position:relative;min-height:max(100svh,600px);padding:22px var(--g) 0;overflow:clip;color:#fff;background:linear-gradient(#1A5AA6,#2268B6 46%,#6DB2E5 72%,#D6ECFA 92%,#fff)}
+header{position:relative;min-height:max(100svh,600px);padding:22px var(--g) 0;color:#fff;background:linear-gradient(#1A5AA6,#2268B6 46%,#6DB2E5 72%,#D6ECFA 92%,#fff)}
 #sky{position:absolute;inset:0;width:100%;height:100%}header .in{z-index:2;pointer-events:none}header a{pointer-events:auto}
 h1{font-size:min(8.6vw,15.5svh,132px);line-height:.98;letter-spacing:-.04em;padding:clamp(26px,6svh,64px) 0 clamp(16px,2.6svh,26px)}.lead{font-size:clamp(18px,1.6vw,22px);line-height:1.45;max-width:24em}header .b{margin-top:clamp(20px,3.4svh,34px)}
 .cl{position:absolute;pointer-events:none}.c1{width:clamp(90px,13vw,200px);right:7%;top:15%}.c2{width:clamp(130px,20vw,310px);left:29%;bottom:3%}
-#jet{position:absolute;z-index:1;pointer-events:none;width:min(47vw,88svh,760px);right:3.5%;bottom:13%}#jet img{width:100%;filter:drop-shadow(0 22px 18px #0b2f5c40)}
+#jet{position:absolute;z-index:1;will-change:transform;pointer-events:none;width:min(47vw,88svh,760px);right:3.5%;bottom:13%}#jet img{width:100%;filter:drop-shadow(0 22px 18px #0b2f5c40)}
 @media(max-width:900px){h1{font-size:min(11.5vw,70px);line-height:1.02}.lead{max-width:19em}#jet{width:min(82vw,56svh);right:2%;bottom:13%}.c1{display:none}.c2{left:-7%;bottom:3%}}
 @media(min-width:901px) and (max-height:700px){#jet{bottom:5%;width:min(42vw,70svh)}}
 .top{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;font-weight:500}.top a{color:inherit;text-decoration:none;padding:10px 0}.top a:hover{text-decoration:underline;text-underline-offset:5px}
@@ -43,16 +43,16 @@ h1{font-size:min(8.6vw,15.5svh,132px);line-height:.98;letter-spacing:-.04em;padd
 @media(max-width:900px){.desk{grid-template-columns:minmax(0,1fr);gap:16px}.un{gap:12px}#tray{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}#tray button{height:54px}.un .r{flex-direction:row;flex-wrap:wrap;gap:0 22px}.un .r button{min-height:44px}}
 </style>
 <header id="top"><canvas id="sky" aria-hidden="true"></canvas>
-<img class="cl c1" src="img/cloud.webp" alt=""><img class="cl c2" src="img/cloud.webp" alt=""><div id="jet"><img src="img/plane-big.webp" alt=""></div>
+<img class="cl c1" src="img/cloud.webp" alt=""><img class="cl c2" src="img/cloud.webp" alt=""><div id="jet"><div><img src="img/plane-big.webp" alt=""></div></div>
 <div class="in"><div class="top"><span>Студия Art Mosaic</span><a href="#join">Участвовать</a></div>
 <h1>Мозаичное<br>небо Толмачёво</h1><p class="lead">Горожане вместе собирают мозаику для стены аэропорта. В ней будет и ваша фигура.</p>
 <div class="b"><a class="btn" href="#wall">Примерить фигуру</a></div></div></header>
 
 <main id="main">
-<svg id="way" aria-hidden="true"><path id="wp"/></svg><img id="fly" src="img/bird.webp" alt="">
+<svg id="way" aria-hidden="true"><path id="wp"/></svg>
 <style>
 main{position:relative;padding:0 var(--g)}.try{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:clamp(24px,3vw,38px)}.try p{max-width:25em}main section{padding:clamp(70px,8.5vw,120px) var(--g);margin:0 calc(var(--g)*-1)}.deep{background:#1C5DAA url(img/deep.webp) center/760px;color:#fff}.sky{background:#B8DCF4 url(img/sky.webp) center/760px}
-#way{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}#wp{fill:none;stroke:#6FB1E4;stroke-width:3;stroke-dasharray:.1 11;stroke-linecap:round}#fly{position:absolute;left:0;top:0;width:clamp(24px,4.2vw,56px);pointer-events:none;will-change:transform}
+#way{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}#wp{fill:none;stroke:#6FB1E4;stroke-width:3;stroke-dasharray:.1 11;stroke-linecap:round}
 .say{max-width:21em;font-size:clamp(26px,3.5vw,46px);line-height:1.28;letter-spacing:-.02em;font-weight:500}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px;margin:clamp(44px,6vw,80px) 0 0}.facts div{border-top:3px solid var(--sun);padding-top:18px;color:var(--soft)}.facts b{display:block;font-weight:600;font-size:clamp(34px,4.4vw,60px);line-height:1.15;letter-spacing:-.03em;color:var(--blue);white-space:nowrap}
 @media(max-width:700px){.facts{grid-template-columns:1fr}}
