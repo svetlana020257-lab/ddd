@@ -2,7 +2,7 @@
 const AM = (() => {
   const W = 2481, H = 1419, S = W / 794;
   const FONTS = [['caveat', 'Caveat', '700', 1.55], ['marck', 'Marck Script', '400', 1.35], ['bad', 'Bad Script', '400', 1.1], ['comfortaa', 'Comfortaa', '700', 1.0]];
-  const DESIGNS = [['phrase', 'Всё сложится'], ['phrase_cap', 'Всё сложится + подпись'], ['logo', 'Логотип'], ['logo_cap', 'Логотип + подпись'], ['cake', 'С днём рождения'], ['phoenix', 'Феникс'], ['phoenix_phrase', 'Феникс + «Всё сложится»'], ['tree', 'Ёлка — С Новым годом']];
+  const DESIGNS = [['phrase', 'Всё сложится'], ['phrase_cap', 'Всё сложится + подпись'], ['logo', 'Логотип'], ['logo_cap', 'Логотип + подпись'], ['cake', 'С днём рождения'], ['phoenix', 'Феникс'], ['phoenix_phrase', 'Феникс + «Всё сложится»'], ['tree', 'Ёлка — С Новым годом'], ['sky', 'Самолёт — Мозаичное небо'], ['nsk', 'Новосибирск']];
   const img = k => 'img/' + k + '.jpg';
   const thumb = k => 'img/t_' + k + '.jpg';
   const load = src => new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = src; });

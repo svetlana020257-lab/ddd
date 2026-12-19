@@ -36,7 +36,7 @@
 <script>
 window.ENV={param:'c',decode:AM.decode,single:D=>D.one,drawSingle:AM.drawCert1,defaultDesign:'phrase',backImg:'back',fonts:AM.inviteFontsReady,drawBack:AM.drawBack,
   fileName:D=>`Подарочный сертификат Art Mosaic ${D.num||''}`.trim()+'.pdf',
-  after:D=>{const n=Math.round(+D.sum||0);if(n){document.getElementById('cat').href='katalog.html?s='+n;document.getElementById('catsub').textContent='Мастер-классы, которые можно выбрать на '+AM.fmtSum(n).replace(/\s/g,'\u00a0');}}};
+  after:D=>{if(/мозаичное небо/i.test(D.what||'')){document.getElementById('cat').style.display='none';return;}const n=Math.round(+D.sum||0);if(n){document.getElementById('cat').href='katalog.html?s='+n;document.getElementById('catsub').textContent='Мастер-классы, которые можно выбрать на '+AM.fmtSum(n).replace(/\s/g,'\u00a0');}}};
 </script>
 <script src="envelope.js"></script>
 </body></html>
