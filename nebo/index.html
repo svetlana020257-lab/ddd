@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мозаичное небо Толмачёво</title>
+<meta name="description" content="Горожане вместе собирают мозаику для стены аэропорта. Примерьте свою фигуру на настоящую стену багажного отделения.">
+<meta property="og:type" content="website"><meta property="og:title" content="Мозаичное небо Толмачёво"><meta property="og:description" content="Горожане вместе собирают мозаику для стены аэропорта. Примерьте свою фигуру на настоящую стену багажного отделения."><meta property="og:url" content="https://svetlana020257-lab.github.io/ddd/nebo/"><meta property="og:image" content="https://svetlana020257-lab.github.io/ddd/nebo/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#12305A;--soft:#44597A;--blue:#1C5DAA;--sun:#FFC93C;--line:#CFE0EE;--g:max(5vw,24px)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 Geologica,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;line-height:1.12;letter-spacing:-.025em;margin:0;text-wrap:balance}h2{font-size:clamp(28px,3.5vw,46px)}p{margin:0}img{display:block;max-width:100%}
+.in{max-width:1240px;margin:0 auto;position:relative}
+button,.btn{font:400 16px/1.2 Geologica,Arial,sans-serif;color:var(--ink);background:none;border:0;padding:12px 0;min-height:44px;cursor:pointer}
+.ln{text-decoration:underline;text-decoration-color:#8DB7DC;text-underline-offset:6px;text-decoration-thickness:1px}.ln:hover{text-decoration-color:var(--blue);color:var(--blue)}
+.btn{background:var(--sun);color:var(--ink);font-weight:500;padding:14px 26px;border-radius:6px;text-decoration:none;display:inline-block}.btn:hover{background:#FFD662}.btn.o{background:#fff;color:var(--blue)}.btn.o:hover{background:#EAF5FC}
+button:disabled{opacity:.5}:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+header{position:relative;min-height:max(100svh,600px);padding:22px var(--g) 0;overflow:clip;color:#fff;background:linear-gradient(#1A5AA6,#2268B6 46%,#6DB2E5 72%,#D6ECFA 92%,#fff)}
+#sky{position:absolute;inset:0;width:100%;height:100%}header .in{z-index:2;pointer-events:none}header a{pointer-events:auto}
+h1{font-size:min(8.6vw,15.5svh,132px);line-height:.98;letter-spacing:-.04em;padding:clamp(26px,6svh,64px) 0 clamp(16px,2.6svh,26px)}.lead{font-size:clamp(18px,1.6vw,22px);line-height:1.45;max-width:24em}header .b{margin-top:clamp(20px,3.4svh,34px)}
+.cl{position:absolute;pointer-events:none}.c1{width:clamp(90px,13vw,200px);right:7%;top:15%}.c2{width:clamp(130px,20vw,310px);left:29%;bottom:3%}
+#jet{position:absolute;z-index:1;pointer-events:none;width:min(47vw,88svh,760px);right:3.5%;bottom:13%}#jet img{width:100%;filter:drop-shadow(0 22px 18px #0b2f5c40)}
+@media(max-width:900px){h1{font-size:min(11.5vw,70px);line-height:1.02}.lead{max-width:19em}#jet{width:min(82vw,56svh);right:2%;bottom:13%}.c1{display:none}.c2{left:-7%;bottom:3%}}
+@media(min-width:901px) and (max-height:700px){#jet{bottom:5%;width:min(42vw,70svh)}}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;font-weight:500}.top a{color:inherit;text-decoration:none;padding:10px 0}.top a:hover{text-decoration:underline;text-underline-offset:5px}
+.desk{display:grid;grid-template-columns:minmax(0,calc((100svh - 235px)*12/7)) minmax(210px,1fr);gap:clamp(24px,3vw,44px)}
+.pan{overflow-x:auto;scrollbar-width:none;border-radius:12px}#stage{position:relative;width:max(100%,700px);aspect-ratio:12/7;background:#cfcac5 center/cover;overflow:hidden;user-select:none;-webkit-user-select:none}
+.it{position:absolute;touch-action:none;cursor:grab;transform:translate(-50%,-50%) rotate(var(--r))}.it:active{cursor:grabbing}.it img{width:100%;pointer-events:none;filter:drop-shadow(0 2px 2px #0004)}
+.it:focus{outline:0}.it.on::after{content:"";position:absolute;inset:-10px;border:1px solid #fff;border-radius:6px;box-shadow:0 0 0 1px #20262f55}
+#tool{position:absolute;z-index:99999;display:flex;background:#fff;border-radius:8px;box-shadow:0 6px 24px #0002;transform:translateX(-50%)}#tool[hidden]{display:none}#tool button{width:44px;padding:0;display:grid;place-items:center}#tool button:hover{color:var(--blue)}#tool svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.un{background:#fff;border-radius:12px;padding:20px 22px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;user-select:none;-webkit-user-select:none}.un p{color:var(--soft)}
+#tray{display:grid;grid-template-columns:repeat(2,minmax(0,94px));gap:clamp(8px,2vh,20px) 18px}#tray button{width:100%;height:clamp(52px,9vh,78px);padding:2px;touch-action:none;cursor:grab;transition:transform .2s}#tray button:hover{transform:translateY(-3px)}#tray img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#say{color:var(--soft);font-size:16px}.un .r{display:flex;flex-direction:column;align-items:flex-start}.un .r button{padding:8px 0;min-height:40px}
+#ghost{position:fixed;z-index:99;pointer-events:none;transform:translate(-50%,-50%)}#ghost img{width:100%;filter:drop-shadow(0 12px 10px #0004)}
+@media(max-width:900px){.desk{grid-template-columns:minmax(0,1fr);gap:16px}.un{gap:12px}#tray{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}#tray button{height:54px}.un .r{flex-direction:row;flex-wrap:wrap;gap:0 22px}.un .r button{min-height:44px}}
+</style>
+<header id="top"><canvas id="sky" aria-hidden="true"></canvas>
+<img class="cl c1" src="img/cloud.webp" alt=""><img class="cl c2" src="img/cloud.webp" alt=""><div id="jet"><img src="img/plane-big.webp" alt=""></div>
+<div class="in"><div class="top"><span>Студия Art Mosaic</span><a href="#join">Участвовать</a></div>
+<h1>Мозаичное<br>небо Толмачёво</h1><p class="lead">Горожане вместе собирают мозаику для стены аэропорта. В ней будет и ваша фигура.</p>
+<div class="b"><a class="btn" href="#wall">Примерить фигуру</a></div></div></header>
+
+<main id="main">
+<svg id="way" aria-hidden="true"><path id="wp"/></svg><img id="fly" src="img/bird.webp" alt="">
+<style>
+main{position:relative;padding:0 var(--g)}.try{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:clamp(24px,3vw,38px)}.try p{max-width:25em}main section{padding:clamp(70px,8.5vw,120px) var(--g);margin:0 calc(var(--g)*-1)}.deep{background:#1C5DAA url(img/deep.webp) center/760px;color:#fff}.sky{background:#B8DCF4 url(img/sky.webp) center/760px}
+#way{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}#wp{fill:none;stroke:#6FB1E4;stroke-width:3;stroke-dasharray:.1 11;stroke-linecap:round}#fly{position:absolute;left:0;top:0;width:clamp(24px,4.2vw,56px);pointer-events:none;will-change:transform}
+.say{max-width:21em;font-size:clamp(26px,3.5vw,46px);line-height:1.28;letter-spacing:-.02em;font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px;margin:clamp(44px,6vw,80px) 0 0}.facts div{border-top:3px solid var(--sun);padding-top:18px;color:var(--soft)}.facts b{display:block;font-weight:600;font-size:clamp(34px,4.4vw,60px);line-height:1.15;letter-spacing:-.03em;color:var(--blue);white-space:nowrap}
+@media(max-width:700px){.facts{grid-template-columns:1fr}}
+</style>
+<section><div class="in"><p class="say">Вы приходите в студию и собираете свою фигуру из стекла. Мы крепим её на стену, и она остаётся встречать всех, кто прилетает в Новосибирск.</p>
+<div class="facts"><div><b>А4</b>формат фигуры</div><div><b>5 000 ₽</b>участие в проекте</div><div><b>10 лет</b>минимум на стене</div></div></div></section>
+
+<style>
+.when{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:32px 48px}dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:4px 32px;padding:20px 0;border-top:1px solid #ffffff4d}dt{color:var(--sun);font-weight:500}dd{margin:0}
+@media(max-width:700px){.when{grid-template-columns:1fr}dl div{grid-template-columns:1fr}}
+</style>
+<section id="wall" class="sky"><div class="in"><div class="try"><h2>Примерьте фигуру на стену</h2><p>Это настоящая стена багажного отделения. Перетащите на неё самолёт, птицу или облако.</p></div>
+<div class="desk"><div class="pan" id="pan"><div id="stage"><div id="tool" hidden role="toolbar" aria-label="Выбранная фигура">
+<button data-a="less" aria-label="Меньше"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button data-a="more" aria-label="Больше"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button data-a="turn" aria-label="Повернуть"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5"/></svg></button><button data-a="flip" aria-label="Развернуть"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></button><button data-a="del" aria-label="Убрать"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div></div>
+<div class="un"><div id="tray" role="group" aria-label="Фигуры"></div><p id="say" role="status">Перетащите фигуру на стену</p><div class="r"><button class="ln" id="other" type="button">Другая стена</button><button class="ln" id="clear" type="button">Убрать всё</button><button class="ln" id="save" type="button">Сохранить картинку</button></div></div></div>
+</div></section>
+
+<section class="deep"><div class="in when"><h2>К 70-летию аэропорта</h2><dl>
+<div><dt>Декабрь 2026</dt><dd>Проект согласован с аэропортом</dd></div><div><dt>Январь — май 2027</dt><dd>Мастер-классы, на которых собираем фигуры</dd></div><div><dt>Июнь 2027</dt><dd>Подготовка и монтаж на стену</dd></div><div><dt>12 июля 2027</dt><dd>Открытие вместе с авторами</dd></div></dl></div></section>
+
+<style>
+.past{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(14px,2vw,28px);margin-top:clamp(32px,4vw,56px)}figure{margin:0}figure img{width:100%;object-fit:cover;border-radius:12px}figcaption{margin-top:12px;font-size:16px;color:var(--soft)}
+.past img{height:clamp(280px,33vw,450px)}.past figure:nth-child(1),.past figure:nth-child(4){grid-column:span 7}.past figure:nth-child(2),.past figure:nth-child(3){grid-column:span 5}
+@media(max-width:700px){.past figure:nth-child(n){grid-column:1/-1}.past img{height:auto;aspect-ratio:4/3}.past figure:nth-child(4) img{aspect-ratio:3/2}}
+</style>
+<section><div class="in"><h2>Стены, которые мы уже собрали вместе</h2><div class="past">
+<figure><img src="img/angels.jpg" alt="Горожане у стены с мозаичными ангелами"><figcaption>Ангелы над городом</figcaption></figure>
+<figure><img src="img/flock.jpg" alt="Стая мозаичных птиц на фасаде"><figcaption>Стая птиц на фасаде</figcaption></figure>
+<figure><img src="img/dove.jpg" alt="Мозаичные голуби на кирпичной стене"><figcaption>Сквер Голубиный</figcaption></figure>
+<figure><img src="img/nsk.jpg" alt="Мозаичное панно о Новосибирске"><figcaption>Новосибирск достопримечательный</figcaption></figure></div></div></section>
+
+<style>
+.join{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px 64px;align-items:end}.join .say{margin-bottom:30px}.b{display:flex;flex-wrap:wrap;gap:12px}.tel{display:inline-block;font-size:clamp(26px,3.2vw,42px);letter-spacing:-.02em;font-weight:600;color:var(--blue);text-decoration:none;white-space:nowrap}.join address{font-style:normal;color:var(--ink);margin-top:10px}#msg{margin-top:18px;color:var(--ink);font-size:16px;max-width:34em}
+@media(max-width:800px){.join{grid-template-columns:1fr}}
+</style>
+<section id="join" class="sky"><div class="in join"><div><p class="say">Присоединяйтесь сами или подарите участие близкому. На подарок есть сертификаты.</p><div class="b"><button class="btn" id="me" type="button">Хочу участвовать</button><button class="btn o" id="gift" type="button">Хочу подарить</button></div><p id="msg" role="status">Кнопка скопирует готовое сообщение, останется отправить его в студию.</p></div>
+<div><a class="tel" href="tel:+79130029552">+7 913 002-95-52</a><address>Галина Машнёва, студия Art Mosaic<br>Новосибирск, Комсомольский пр., 24, офис 815</address></div></div></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
